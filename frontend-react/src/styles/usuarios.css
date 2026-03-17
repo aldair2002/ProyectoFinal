@@ -1,0 +1,106 @@
+.usuarios-container {
+  padding: 20px;
+}
+
+.usuarios-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.usuarios-form {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.usuarios-form input,
+.usuarios-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.usuarios-form-buttons {
+  display: flex;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.usuarios-form button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-cancelar {
+  background: #777;
+}
+
+.usuarios-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.usuarios-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.usuarios-table th,
+.usuarios-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.usuarios-table th {
+  background: #f4f4f4;
+}
+
+.usuarios-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.acciones-cell {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-editar,
+.btn-eliminar {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+.btn-editar {
+  background: #2563eb;
+}
+
+.btn-eliminar {
+  background: #dc2626;
+}

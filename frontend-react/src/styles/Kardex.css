@@ -1,0 +1,53 @@
+.kardex-container {
+  padding: 20px;
+}
+
+.kardex-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.kardex-filtros {
+  margin-bottom: 20px;
+}
+
+.kardex-select {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  min-width: 280px;
+}
+
+.kardex-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.kardex-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.kardex-table th,
+.kardex-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+.kardex-table th {
+  background: #f4f4f4;
+  font-weight: 600;
+}
+
+.kardex-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.kardex-table tbody tr:hover {
+  background: #f1f1f1;
+}
