@@ -1,7 +1,7 @@
 .sidebar {
   width: 250px;
   min-height: 100vh;
-  background-color: #1e293b;
+  background-color: #101420;
   color: white;
   padding: 20px;
   display: flex;
@@ -45,7 +45,7 @@
 }
 
 .logout-button {
-  background-color: #dc2626;
+  background-color: #125d05;
   color: white;
   border: none;
   padding: 10px;

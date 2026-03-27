@@ -5,10 +5,26 @@ import "../styles/historialVentas.css";
 function HistorialVentas() {
   const [ventas, setVentas] = useState([]);
   const [cargando, setCargando] = useState(true);
+  const [filtrocontado, setfiltroContado] = useState(false);
+  const [filtrocredito, setfiltroCredito] = useState(false);
 
   useEffect(() => {
     cargarVentas();
   }, []);
+
+  const ventasFiltradas = ventas.filter((venta) => {
+  if (!filtrocontado && !filtrocredito) return true;
+
+  const metodo = venta.metodoPago?.toLowerCase();
+  const esContado = metodo === "contado";
+  const esCredito = metodo === "credito";
+
+  if (filtrocontado && filtrocredito) return esContado || esCredito;
+  if (filtrocontado) return esContado;
+  if (filtrocredito) return esCredito;
+
+  return true;
+});
 
   const cargarVentas = async () => {
     try {
@@ -26,6 +42,30 @@ function HistorialVentas() {
   return (
     <div className="historial-container">
       <h1 className="historial-title">Historial de Ventas</h1>
+      <p>Filtro por metodo de pago:</p>
+
+
+     <div className="filtro-container" >
+     <label>
+     <input
+     type="checkbox"
+     checked={filtrocontado}
+     onChange={(e) => setfiltroContado(e.target.checked)}
+        />
+     Contado
+     </label>
+
+
+    <label>
+    <input
+    type="checkbox"
+    checked={filtrocredito}
+    onChange={(e) => setfiltroCredito(e.target.checked)}
+     />
+    Crédito
+    </label>
+  </div>
+
 
       {cargando ? (
         <p className="historial-message">Cargando ventas...</p>
@@ -46,7 +86,7 @@ function HistorialVentas() {
               </tr>
             </thead>
             <tbody>
-              {ventas.map((venta) => (
+              {ventasFiltradas.map((venta) => (
                 <tr key={venta._id}>
                   <td>{venta.numeroFactura}</td>
                   <td>{new Date(venta.fecha || venta.createdAt).toLocaleString()}</td>

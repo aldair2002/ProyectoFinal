@@ -1,8 +1,6 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Admin from "./pages/Admin";
-import Vendedor from "./pages/Vendedor";
 import Productos from "./pages/Productos";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
@@ -16,6 +14,9 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
+      <Route path = "/admin" element= {<Navigate to= "/Dashboard" />} />
+      <Route path = "/vendedor" element= {<Navigate to= "/Dashboard" />} />
+      
 
       <Route
         path="/dashboard"
@@ -23,28 +24,6 @@ function App() {
           <ProtectedRoute allowedRoles={["admin", "vendedor"]}>
             <Layout>
               <Dashboard />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute allowedRoles={["admin"]}>
-            <Layout>
-              <Admin />
-            </Layout>
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/vendedor"
-        element={
-          <ProtectedRoute allowedRoles={["vendedor", "admin"]}>
-            <Layout>
-              <Vendedor />
             </Layout>
           </ProtectedRoute>
         }
@@ -119,4 +98,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;

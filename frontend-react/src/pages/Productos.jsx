@@ -53,33 +53,46 @@ function Productos() {
     setEditandoId(null);
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    try {
-      const productoPayload = {
-        nombre: formData.nombre,
-        codigo: formData.codigo,
-        precio: Number(formData.precio),
-        stock: Number(formData.stock),
-      };
+  const precio = Number(formData.precio);
+  const stock = Number(formData.stock);
 
-      if (editandoId) {
-        await actualizarProducto(editandoId, productoPayload);
-        alert("Producto actualizado correctamente");
-      } else {
-        await crearProducto(productoPayload);
-        alert("Producto creado correctamente");
-      }
+  if (precio <= 0) {
+    alert("El precio debe ser mayor que 0");
+    return;
+  }
 
-      limpiarFormulario();
-      cargarProductos();
-    } catch (error) {
-      console.error("Error al guardar producto:", error);
-      console.error("Respuesta backend:", error.response?.data);
-      alert(error.response?.data?.mensaje || "Hubo un error al guardar el producto");
+  if (stock <= 0) {
+    alert("El stock debe ser mayor que 0");
+    return;
+  }
+
+  try {
+    const productoPayload = {
+      nombre: formData.nombre,
+      codigo: formData.codigo,
+      precio,
+      stock,
+    };
+
+    if (editandoId) {
+      await actualizarProducto(editandoId, productoPayload);
+      alert("Producto actualizado correctamente");
+    } else {
+      await crearProducto(productoPayload);
+      alert("Producto creado correctamente");
     }
-  };
+
+    limpiarFormulario();
+    cargarProductos();
+  } catch (error) {
+    console.error("Error al guardar producto:", error);
+    console.error("Respuesta backend:", error.response?.data);
+    alert(error.response?.data?.mensaje || "Hubo un error al guardar el producto");
+  }
+};
 
   const handleEditar = (producto) => {
     setFormData({

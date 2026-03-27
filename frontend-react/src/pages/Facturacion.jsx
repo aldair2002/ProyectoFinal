@@ -5,12 +5,12 @@ import { crearVenta } from "../services/ventaService";
 
 function Facturacion() {
   const [productos, setProductos] = useState([]);
-  const [productoSeleccionado, setProductoSeleccionado] = useState("");
   const [cantidad, setCantidad] = useState(1);
   const [detalleFactura, setDetalleFactura] = useState([]);
   const [cargando, setCargando] = useState(false);
   const [clienteNombre, setClienteNombre] = useState("Cliente General");
   const [metodoPago, setMetodoPago] = useState("CONTADO");
+  const [codigo, setCodigo] = useState("");
 
   const cargarProductos = async () => {
     try {
@@ -29,11 +29,16 @@ function Facturacion() {
     cargarProductos();
   }, []);
 
-  const productoActual = productos.find((p) => p._id === productoSeleccionado);
+  const productoActual = productos.find(
+    (p) =>
+      p.codigo?.trim().toLowerCase() === codigo.trim().toLowerCase() &&
+      p.activo !== false &&
+      Number(p.stock) > 0
+  );
 
   const agregarProducto = () => {
-    if (!productoSeleccionado) {
-      alert("Selecciona un producto");
+    if (!codigo.trim()) {
+      alert("Ingresa un código");
       return;
     }
 
@@ -42,7 +47,12 @@ function Facturacion() {
       return;
     }
 
-    const producto = productos.find((p) => p._id === productoSeleccionado);
+    const producto = productos.find(
+      (p) =>
+        p.codigo?.trim().toLowerCase() === codigo.trim().toLowerCase() &&
+        p.activo !== false &&
+        Number(p.stock) > 0
+    );
 
     if (!producto) {
       alert("Producto no encontrado");
@@ -51,7 +61,7 @@ function Facturacion() {
 
     const cantidadNumero = Number(cantidad);
 
-    if (cantidadNumero > producto.stock) {
+    if (cantidadNumero > Number(producto.stock)) {
       alert("La cantidad excede el stock disponible");
       return;
     }
@@ -65,7 +75,7 @@ function Facturacion() {
         if (item._id === producto._id) {
           const nuevaCantidad = item.cantidad + cantidadNumero;
 
-          if (nuevaCantidad > producto.stock) {
+          if (nuevaCantidad > Number(producto.stock)) {
             alert("La cantidad total excede el stock disponible");
             return item;
           }
@@ -85,15 +95,15 @@ function Facturacion() {
         _id: producto._id,
         nombre: producto.nombre,
         codigo: producto.codigo,
-        precio: producto.precio,
+        precio: Number(producto.precio),
         cantidad: cantidadNumero,
-        subtotal: producto.precio * cantidadNumero,
+        subtotal: Number(producto.precio) * cantidadNumero,
       };
 
       setDetalleFactura([...detalleFactura, nuevoItem]);
     }
 
-    setProductoSeleccionado("");
+    setCodigo("");
     setCantidad(1);
   };
 
@@ -110,7 +120,7 @@ function Facturacion() {
     const productoBase = productos.find((p) => p._id === id);
     if (!productoBase) return;
 
-    if (cantidadNumero > productoBase.stock) {
+    if (cantidadNumero > Number(productoBase.stock)) {
       alert("La cantidad excede el stock disponible");
       return;
     }
@@ -172,10 +182,10 @@ function Facturacion() {
       alert(respuesta.mensaje || "Factura guardada correctamente");
 
       setDetalleFactura([]);
-      setProductoSeleccionado("");
       setCantidad(1);
       setClienteNombre("Cliente General");
       setMetodoPago("CONTADO");
+      setCodigo("");
 
       await cargarProductos();
     } catch (error) {
@@ -186,7 +196,7 @@ function Facturacion() {
   };
 
   const formatearLempiras = (valor) => {
-    return Number(valor).toLocaleString("es-HN", {
+    return Number(valor || 0).toLocaleString("es-HN", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -246,7 +256,7 @@ function Facturacion() {
 
           <div className="card-title" style={{ marginTop: "20px" }}>
             <h2>Agregar productos</h2>
-            <p>Selecciona un producto disponible y la cantidad a facturar.</p>
+            <p>Ingresa el código del producto y la cantidad a facturar.</p>
           </div>
 
           {cargando ? (
@@ -255,24 +265,12 @@ function Facturacion() {
             <>
               <div className="form-group">
                 <label>Producto</label>
-                <select
-                  value={productoSeleccionado}
-                  onChange={(e) => setProductoSeleccionado(e.target.value)}
-                >
-                  <option value="">Seleccione un producto</option>
-                  {productos
-                    .filter(
-                      (producto) =>
-                        producto.activo !== false && producto.stock > 0
-                    )
-                    .map((producto) => (
-                      <option key={producto._id} value={producto._id}>
-                        {producto.nombre} - {producto.codigo} - L.{" "}
-                        {formatearLempiras(producto.precio)} - Stock:{" "}
-                        {producto.stock}
-                      </option>
-                    ))}
-                </select>
+                <input
+                  type="text"
+                  placeholder="Ingrese código"
+                  value={codigo}
+                  onChange={(e) => setCodigo(e.target.value)}
+                />
               </div>
 
               {productoActual && (

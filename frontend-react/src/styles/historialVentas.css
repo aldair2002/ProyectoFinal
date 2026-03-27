@@ -52,3 +52,12 @@
   margin: 0;
   padding-left: 18px;
 }
+
+.filtro-container {
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: #f9f9f9;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}

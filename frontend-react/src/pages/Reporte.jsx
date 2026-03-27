@@ -223,7 +223,9 @@ function Reportes() {
                 <input
                   type="date"
                   value={hasta}
+                  min={desde}
                   onChange={(e) => setHasta(e.target.value)}
+            
                 />
               </>
             )}
